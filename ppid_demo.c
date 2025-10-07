@@ -6,23 +6,21 @@
 
 main(void)
 {
-	int		var;		/* automatic variable on the stack */
-	pid_t	pid;
-	printf("Before fork, Hello, World !\n ");
-	
-	(pid == 0) {		/* child */
-		sleep(3);
-		printf("This is child section  [ Process ID of myself: %d]", pid);
-		printf("This is child section [[Process ID of my child process: %d]", pid);
-					/* modify variables */
-		var++;
-	} else {
-		printf("This is parent section  [ Process ID of myself: %d]", pid);
-		printf("This is parent section [[Process ID of my child process: %d]", pid);
-		sleep(2);				/* parent */
-	}
+	pid_t pid;  // Declare pid_t variable for process IDs
 
-	printf("pid = %ld, glob = %d, var = %d\n", (long)getpid(), globvar,
-	  var);
+    printf("Before fork, Hello, World !\n");
+	//calling fork 
+
+    pid = fork();  // Create child process
+
+    if (pid == 0) {  // Child process
+		// Allow parent to run first
+        printf("This is child section [Process ID of myself: %d]\n", getpid());
+        printf("This is child section [My parent process is: %d]\n", getppid());
+    } else if (pid > 0) {  // Parent process
+        printf("This is parent section [Process ID of myself: %d]\n", getpid());
+        printf("This is parent section [Process ID of my child process: %d]\n", pid);
+     
+    }
 	
 }
